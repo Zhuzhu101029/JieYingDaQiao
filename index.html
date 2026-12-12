@@ -4,7 +4,23 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>借影搭桥 · 一盏家灯</title>
 <link rel="stylesheet" href="game/style.css">
-<main id="stage">
+<link rel="stylesheet" href="game/opening.css">
+<section id="foreword" role="dialog" aria-modal="true" aria-label="借影搭桥 · 序幕" aria-describedby="foreword-reading" tabindex="-1">
+  <div class="foreword-page">
+    <div id="foreword-lines" aria-hidden="true">
+      <p>从学堂赶回来的那晚，我见了父亲最后一面。</p>
+      <p>他张了张嘴。我俯下身，只听清三个字。</p>
+      <p>“那盏灯……”</p>
+      <p>小时候，散了戏，父亲总提着灯等我回家。</p>
+      <p>如今我又推开了戏班的门。幕布还挂着，灯灭了。</p>
+      <p>爹，那天夜里，你还想跟我说什么？</p>
+    </div>
+    <span id="foreword-reading" class="foreword-reader"></span>
+    <button id="foreword-enter" disabled>点击屏幕入戏</button>
+  </div>
+  <div class="foreword-title" aria-hidden="true"><small>一盏家灯</small><strong>借影搭桥</strong></div>
+</section>
+<main id="stage" inert>
   <div id="world"><img id="room" alt=""><div id="points"></div>
     <div id="boy" hidden><i></i><i></i><b></b><em></em></div>
   </div>
@@ -19,4 +35,6 @@
   <dialog id="paper"><div id="content"></div><div id="actions"></div></dialog>
 </main>
 <script src="game/notes.js"></script><script src="game/audio.js"></script><script src="game/story.js"></script>
+<script src="game/opening.js"></script>
 </html>
+

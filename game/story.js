@@ -213,10 +213,14 @@ function start(fresh){
   $('#boy').classList.remove('walk');
   for(const el of document.querySelectorAll('header,footer,#points'))el.hidden=false;
   paint();
-  if(!resume)show('归来','父亲走了。\n我从学堂赶回来，只来得及见他最后一面。他张了张嘴，只说了三个字。\n\n“那盏灯……”\n\n这里是我长大的地方。可眼前的一切，我都觉得陌生。',[['推门',closePaper]]);
+  if (!resume) save();
 }
-$('#start').onclick=()=>start(false);
-$('#new').onclick=()=>show('从头开始','将覆盖上次的进度。',[['取消',closePaper],['重新入戏',()=>start(true)]]);
+$('#start').onclick=()=>{
+  const saved = load();
+  if (saved && !saved.finished) start(false);
+  else beginForeword();
+};
+$('#new').onclick=()=>show('从头开始','将覆盖上次的进度。',[['取消',closePaper],['重新入戏',()=>{ closePaper(); beginForeword(); }]]);
 $('#home').onclick=cover;
 $('#book').onclick=()=>{
   clearInterval(walking);

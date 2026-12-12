@@ -1,5 +1,5 @@
 *{box-sizing:border-box}
-:root{font:clamp(16px,1.55vw,26px) KaiTi,STKaiti,serif;color:#f4e5c3;background:#100d0c}
+:root{--song:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif;font:clamp(16px,1.55vw,26px) var(--song);color:#f4e5c3;background:#100d0c}
 body,h1{margin:0}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:.48em .85em;transition:.2s}
 button:hover,button:focus-visible{color:#ffdb86;text-shadow:0 0 12px #fbb860}
@@ -46,3 +46,5 @@ p{line-height:1.75;white-space:pre-line;margin:.45em 0}
 dialog button{background:#603320;color:#fff1d4;font-size:.94em}
 canvas{width:100%;display:block;touch-action:none;background:#c29a5e26}
 @media(max-width:700px){header{font-size:13px}#sound{font-size:13px}header button{padding:.4em}dialog{padding:1.2em}footer{gap:.2em;padding:.35em}#cover{padding-left:16vw}h1{font-size:20vw}.point{min-width:30px}}
+
+h1,h2,.mark,.foreword-title,#chapter {font-family:KaiTi,STKaiti,"Kaiti SC",var(--song)}
