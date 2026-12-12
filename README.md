@@ -12,3 +12,4 @@
 
 本仓库团队拥有权利的原创内容采用 MIT 许可证。参考游戏截图、引述史料及其他第三方内容的权利归原权利人，团队许可证仅适用于团队拥有权利的部分。
 
+游戏内嵌字体 Zhi Mang Xing 由 The ZhiMangXing Project Authors 制作，适用 [SIL Open Font License 1.1](game/ZhiMangXing-OFL.txt)。

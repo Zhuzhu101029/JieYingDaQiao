@@ -55,5 +55,5 @@ document.querySelector('#sound').onclick = function(){
   muted = !muted;
   enableAudio();
   if(master) master.gain.value = muted ? 0 : 1;
-  this.textContent = muted ? '声音 · 关' : '声音 · 开';
+  this.textContent = muted ? '声音　关' : '声音　开';
 };

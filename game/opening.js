@@ -93,5 +93,5 @@ if (existingSave && !existingSave.finished) {
   foreword.hidden = true;
   mainGame.inert = false;
 } else {
-  beginForeword();
+  document.fonts.load('24px "Zhi Mang Xing"').then(beginForeword, beginForeword);
 }
