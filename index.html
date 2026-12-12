@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>借影搭桥 · 一盏家灯</title>
+<link rel="stylesheet" href="game/style.css">
+<main id="stage">
+  <div id="world"><img id="room" alt=""><div id="points"></div>
+    <div id="boy" hidden><i></i><i></i><b></b><em></em></div>
+  </div>
+  <div id="dust"></div>
+  <section id="cover">
+    <div class="mark"><h1>借影<br>搭桥</h1><span>皮影<br>小戏</span></div>
+    <button id="start">入 戏</button><button id="new" hidden>从头开始</button>
+  </section>
+  <header hidden><strong id="chapter"></strong><button id="book">手记</button><button id="home">回到封面</button></header>
+  <button id="sound">声音 · 开</button>
+  <footer hidden><span id="tip"></span><button id="help">寻物</button></footer>
+  <dialog id="paper"><div id="content"></div><div id="actions"></div></dialog>
+</main>
+<script src="game/notes.js"></script><script src="game/audio.js"></script><script src="game/story.js"></script>
+</html>
