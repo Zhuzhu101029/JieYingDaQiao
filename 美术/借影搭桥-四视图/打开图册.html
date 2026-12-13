@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>借影搭桥 · 场景与器物</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5efe3;color:#30281f;font:16px/1.65 "Microsoft YaHei",sans-serif}header{padding:32px 5vw;background:#252d2d;color:#fff5df}h1{font:600 clamp(27px,3vw,42px) serif;margin:8px 0;letter-spacing:3px}small{color:#edc882;letter-spacing:3px}
+p{margin:6px 0}main{max-width:1450px;padding:24px 4vw;margin:auto}nav,aside{display:flex;flex-wrap:wrap;gap:8px}nav{margin-bottom:20px}button,a{color:inherit;background:none;text-decoration:none;cursor:pointer;border:1px solid #b6a690;border-radius:4px;padding:6px 14px;font:inherit}button:hover,a:hover,.active{background:#893e2d;color:white}article{background:#fffaf0;border:1px solid #d5c9b5;border-radius:7px;overflow:hidden;display:flex;flex-direction:column}img{width:100%;display:block;cursor:zoom-in;aspect-ratio:3/2;object-fit:contain}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,450px),1fr));gap:20px}footer{padding:16px 22px 24px}h2{font:bold 24px serif;margin:0 0 10px}aside{margin-top:18px}aside a{font-size:14px;padding:5px 9px}dialog{background:#fffaf0;max-width:96vw;max-height:98vh;padding:10px;border:none}dialog::backdrop{background:#131817e8}dialog img{max-height:82vh;width:auto;max-width:92vw;aspect-ratio:auto;cursor:zoom-out}dialog div{display:flex;align-items:center;justify-content:space-between}#end{font-size:14px;color:#6d6050;margin-top:26px}
+</style>
+<header><small>晋地影戏　／　美术制作参考</small><h1>借影搭桥 · 场景与器物</h1><p>六处剧情场景　·　十二组器物　·　七十二张分视图</p><p>总板从左至右依次为正面、侧前方、背面、结构拆解。点击图片放大，下方链接打开独立原图。</p></header>
+<main><nav id="cats"></nav><nav id="modes"></nav><section></section><p id="end">图稿为 AI 生成的美术参考。视角为近似值，装配尺寸、遮挡与转轴需在模型中复核。保留浅色底，未制作透明贴图。首尾场景共用同一套建筑。</p></main>
+<dialog><div><strong></strong><button>关闭 ×</button></div><img></dialog>
+<script>
+const data=[{"n":"S01-前台冷幕","note":"正面留出台前通道。油灯未点，幕布留空，柱脚与台阶用作结局对位标记。"},{"n":"S02-东厢内堂","note":"箱盖绕背面横轴翻起。将皮料、纸张和内托分层，关箱时完整遮住内容。"},{"n":"S03-父亲书房","note":"油灯、砚台、信件、铜铃分别设置交互区。近景以信件为中心，文字另排。"},{"n":"S04-幕后练功房","note":"挂杆与影人放在幕前，日记、戏本、账本各占一个热点，避免互相遮挡。"},{"n":"S05-雕刻工坊","note":"工作板位置固定。将底稿、皮料、颜色与竹签按工序替换，颜料独立拾取。"},{"n":"S06-前台灯下","note":"制作时复用 S01 底图，叠加灯焰、幕光与四人影像。两张概念稿不能直接逐像素叠合。"},{"n":"P01-皮影箱","note":"箱体固定，后铰链为开合轴。前扣与两侧提环各自独立，取物时移出内托。"},{"n":"P02-麻油灯","note":"灯座与油壶保持静止。玻璃罩、灯芯和火光分层，点亮时增加局部光晕。"},{"n":"P03-盅盅铜铃","note":"提绳为悬点，铃身轻摆。保留剧情中的无声表现。"},{"n":"P04-未寄家书","note":"依次解除束绳、展开封口、抽出信纸。三封信共用外形，正文单独排版。"},{"n":"P05-练功日记","note":"蓝封面作日记识别色。书脊侧作为翻页轴，四季内容分开替换。"},{"n":"P06-批注戏本","note":"红封面与书签作识别标记。批注内容放在单独的阅读层。"},{"n":"P07-开锣账本","note":"旧绿封面与格纸区分账本。日期线索留给阅读界面，避免提前揭示谜底。"},{"n":"P08-全家福皮影","note":"四个人物各保留独立轮廓。关节、操纵杆和投影分别做层，动作以肘肩枢轴校准。"},{"n":"P09-影窗与悬灯架","note":"先固定框架、幕面和吊点，再调幕后灯距与影人位置。幕面作为独立受光层。"},{"n":"P10-书桌砚台","note":"研墨面和木托分开。以墨池做低亮反光区域，避免高亮盖过信件。"},{"n":"P11-雕刻工作板与颜料","note":"将垫板、皮料和颜料罐分开。上色时只改皮料图层，工作台保持对位。"},{"n":"P12-手工刻刀","note":"作为工坊手作道具，手持锚点在木柄中段，近景单独高亮。"}],views=['四视总板','正视图','45度侧视图','背视图','结构拆解图'],cats=['全部','完整场景','道具与装置'];
+let kind=0,view=0;
+const $=s=>document.querySelector(s),dlg=$('dialog');
+function file(n,i){return i?'分视图/'+n+'/'+n+'-'+views[i]+'.png':'总板/'+n+'.png'}
+function nav(id,values,active,fn){$(id).replaceChildren(...values.map((v,i)=>{let b=document.createElement('button');b.textContent=v;if(i===active)b.className='active';b.onclick=()=>{fn(i);paint()};return b}))}
+function paint(){
+nav('#cats',cats,kind,i=>kind=i);nav('#modes',views,view,i=>view=i);
+$('section').replaceChildren(...data.filter(d=>!kind||d.n.startsWith(kind===1?'S':'P')).map(({n,note})=>{
+let a=document.createElement('article');a.innerHTML='<img loading="lazy" alt="'+n+'" src="'+file(n,view)+'"><footer><h2>'+n.replace('-','　')+'</h2><p>'+note+'</p><aside>'+views.map((v,i)=>'<a href="'+file(n,i)+'" target="_blank">'+v+'</a>').join('')+'</aside></footer>';
+a.querySelector('img').onclick=()=>{dlg.querySelector('img').src=file(n,view);dlg.querySelector('strong').textContent=n+'　'+views[view];dlg.showModal()};return a}))}
+dlg.onclick=()=>dlg.close();paint()
+</script></html>
