@@ -95,10 +95,10 @@ if (!window.THREE) {
 
 /* ================= 基础常量 ================= */
 var C_PLAYER = 0xE8E8E8;   // 玩家（唯一亮色）
-var C_WALK   = 0xC8C8C8;   // 可走：地面/台基/踏步
-var C_WALL   = 0x9E9E9E;   // 不可走：墙体
-var C_FURN   = 0x6E6E6E;   // 不可走：家具
-var C_STRUCT = 0x4A4A4A;   // 结构：檐口/天井框/门楼顶
+var C_WALK   = 0x998879;   // 可走：地面/台基/踏步
+var C_WALL   = 0x647371;   // 不可走：墙体
+var C_FURN   = 0x704833;   // 不可走：家具
+var C_STRUCT = 0x442922;   // 结构：檐口/天井框/门楼顶
 var C_OUT    = 0x808080;   // 院外地面
 
 var WALL_H = 4.5;          // 墙高
@@ -235,9 +235,9 @@ reg(B(-14.0, -13.6, 0.85, 1.0, 0.35, 0.75, C_FURN, false),
   '小油灯', '日记："我把那盏油灯擦了三遍。亮不亮，都擦。这灯，我得给他留着。"', '民国洋油灯渐多，乡村夜戏仍多用清油灯；全系列唯一暖光源=油灯/幕布透光');
 reg(B(-13.4, -13.0, 0.85, 0.95, 0.4, 0.8, C_FURN, false),
   '砚台', '闪回：父亲深夜在这里写信——他一生最真的时刻，都写在纸上', '父亲写字"短、实、慢"，像刻刀，一刀是一刀；爱藏在没写出来的地方');
-reg(B(-12.8, -12.4, 0.85, 0.92, 0.35, 0.75, C_FURN, false),
+reg(B(-12.93, -12.53, 0.85, 0.92, 0.35, 0.75, C_FURN, false),
   '未寄出的信（三封）', '第三封："家里的灯，我给你留着。"——父亲怕打扰儿子念书，自己决定不寄', '母亲曾劝他寄信；"你念的书，你写的字，我一张张都存着"');
-reg(B(-12.2, -12.0, 0.85, 0.97, 0.45, 0.65, C_FURN, false),
+reg(B(-12.45, -12.25, 0.85, 0.97, 0.45, 0.65, C_FURN, false),
   '盅盅铜铃', '拿起摇一摇——不响。全片最克制的情感道具，结尾被儿子带走', '"碗碗腔"得名于形似小碗的铜铃（盅盅），它掌握整个文武场的节奏');
 reg(B(-15.5, -14.1, 0, 0.55, 2.2, 3.4, C_FURN),
   '木床', '父亲睡了几十年的床——他大年初一就离家，一年里在这张床上的日子屈指可数', '行规"三料子戏"：艺人按季搭班，正月初一离家初二开演，农忙回来收麦种地');
@@ -249,8 +249,8 @@ B(-16.2, -10, 0, WALL_H, -14, -13.6, C_WALL);  // 北墙
 B(-16.2, -10, 0, WALL_H, -8.5, -8.1, C_WALL);  // 南墙
 B(-10.4, -10, 0, WALL_H, -14, -11.5, C_WALL);  // 东墙段（门洞 z -11.5..-9.5）
 B(-10.4, -10, 0, WALL_H, -9.5, -8.1, C_WALL);
-B(-14.2, -12, 0, 0.95, -11.8, -10.5, C_FURN);  // 雕刻工作台
-reg(B(-14.2, -12, 0, 0.95, -11.8, -10.5, C_FURN),
+B(-14.2, -11.86, 0, 0.95, -11.8, -10.5, C_FURN);  // 雕刻工作台
+reg(B(-14.2, -11.86, 0, 0.95, -11.8, -10.5, C_FURN),
   '雕刻工作台', '场景5（贯穿全程的情绪锚点）：儿子一道一道替父亲刻完全家福——像握住父亲的手', '底图E：工作台特写，全家福皮影四态分层贴图：素白→上色→出水→成品');
 reg(B(-13.9, -13.3, 0.95, 1.03, -11.5, -11.1, C_FURN, false),
   '枣木垫板', '镂刻垫板——"师傅说过，皮影这门手艺，急不得。一刀下去，就是一辈子的事。我练了三十年，还是急。"', '孝义镂刻讲究推皮走刀，阴雕阳雕并用');
@@ -397,6 +397,7 @@ function resize() {
   camera.bottom = -viewH / 2;
   camera.updateProjectionMatrix();
   fpCam.aspect = w / h;
+  if(typeof shot!=="undefined" && shot)frameShot();
   fpCam.updateProjectionMatrix();
   renderer.setSize(w, h);
 }
@@ -491,7 +492,7 @@ function updateHover(cx, cy) {
   setHover(hits.length ? props[hits[0].object.__propIdx] : null);
 }
 function setHover(p) {
-  if (hoverMesh) { hoverMesh.material.emissive.setHex(0); hoverMesh = null; }
+  if (hoverMesh) { hoverMesh.material.emissive.setHex(hoverMesh.__rest||0); hoverMesh = null; }
   hoverProp = p;
   if (!p) { infoCard.style.display = 'none'; return; }
   hoverMesh = p.mesh;
@@ -598,13 +599,85 @@ document.getElementById('fpBtn').addEventListener('click', function () { toggleF
 </script>
 <script>
 const views = [
-  ['空戏台', [0,1.65,3.8], [0,1.8,-3.5], 46],
-  ['东厢影箱', [10.65,1.75,0.12], [13.6,0.75,-2.75], 51],
-  ['父亲书桌', [-12.65,1.94,2.1], [-13.2,0.83,0.63], 46],
-  ['幕后练功房', [0.65,1.85,-8.6], [-2.3,1,-10.7], 50],
-  ['雕刻台', [-13.12,2.6,-10.1], [-13.12,0.95,-11.1], 47],
-  ['灯下', [0,1.65,3.8], [0,1.8,-3.5], 46]
+  ['空戏台', [0,1.43,4.02], [0,1.93,-3.5], 50],
+  ['东厢影箱', [13.71,1.72,-.94], [14.62,.63,-3.14], 43],
+  ['父亲书桌', [-13.55,2.08,2.19], [-13.18,.91,.62], 41],
+  ['幕后练功房', [-1.6,1.98,-8.54], [-2.5,.93,-10.49], 39],
+  ['雕刻台', [-13.34,2.79,-10.36], [-13.09,.98,-11.21], 43],
+  ['灯下', [0,1.43,4.02], [0,1.93,-3.5], 50]
 ];
+// Fixed shots use the same perspective on narrow displays, expanding vertically.
+function frameShot(){
+  fpCam.fov=360/Math.PI*Math.atan(Math.tan(shot[3]*Math.PI/360)*Math.max(1,16/9/fpCam.aspect));
+  fpCam.updateProjectionMatrix();
+}
+const paper=props.find(p=>p.name.includes('麻纸影窗')).mesh;
+const sheets=[false,true].map(lit=>{
+  const c=document.createElement('canvas'); c.width=1536;c.height=480;
+  const ctx=c.getContext('2d');
+  const g=ctx.createRadialGradient(768,280,20,768,240,820);
+  g.addColorStop(0,lit?'#fff3c3':'#c5cfc5');g.addColorStop(1,lit?'#a65326':'#525d5b');
+  ctx.fillStyle=g;ctx.fillRect(0,0,1536,480);
+  for(let i=0;i<21000;i++){
+    ctx.fillStyle=i%2?'#46240712':'#ffffff17';
+    ctx.fillRect((i*179.13)%1536,(i*i*1.171)%480,1+i%6,1);
+  }
+  ctx.strokeStyle='#48332433';ctx.lineWidth=2;
+  for(let x=128;x<1536;x+=256)ctx.strokeRect(x,0,254,480);
+  if(lit){
+    ctx.fillStyle='#3b201a';
+    for(const [x,y,w,hat] of [[586,165,62,1],[716,113,70,0],[852,142,60,0],[981,171,59,2]]){
+      ctx.save();ctx.translate(x,y);ctx.scale(w/60,w/60);
+      ctx.beginPath();ctx.ellipse(0,0,34,43,0,0,7);ctx.fill();
+      if(hat===1)ctx.fillRect(-42,-28,84,9);
+      if(hat===2){ctx.beginPath();ctx.arc(29,-24,19,0,7);ctx.fill()}
+      ctx.beginPath();ctx.moveTo(-17,30);ctx.lineTo(-18,45);ctx.lineTo(-52,60);ctx.lineTo(-66,360);ctx.lineTo(66,360);ctx.lineTo(52,60);ctx.lineTo(18,45);ctx.lineTo(17,30);ctx.fill();
+      ctx.strokeStyle='#bc7d49';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(-18,44);ctx.lineTo(8,64);ctx.lineTo(18,44);ctx.moveTo(8,64);ctx.lineTo(8,290);ctx.stroke();ctx.restore();
+    }
+  }
+  return new THREE.CanvasTexture(c);
+});
+paper.material=new THREE.MeshLambertMaterial({map:sheets[0],emissive:0x242b29});
+paper.__rest=0x242b29;
+const trim=(...xyz)=>B(...xyz,0x46271c,false);
+for(const x of [-3.94,3.94])trim(x-.065,x+.065,.7,3.32,-3.51,-3.39);
+for(const y of [.72,3.19])trim(-4.06,4.06,y,y+.11,-3.51,-3.38);
+for(let i=-12;i<=12;i++)trim(i*.31-.014,i*.31+.014,3.15,3.34,-3.39,-3.37);
+for(const {mesh:m,name:n} of props){
+  if(/信|日记|戏本|账本|牛皮/.test(n))m.material.color.setHex(0xefd5a0);
+  if(m.position.y>.95 && m.position.z<-11 && m.position.x<-11.9)m.material.color.setHex(0xd7ae73);
+  if(n==='砚台')m.material.color.setHex(0x26272a);
+  if(n==='全家福半成品')m.material.color.setHex(0xf1e1bf);
+  if(n.includes('颜料瓶'))m.geometry=new THREE.CylinderGeometry(.042,.053,.13,24);
+  if(/铜铃|小油灯/.test(n)){
+    m.material.color.setHex(0xa2652d);
+    const oil=n==='小油灯';
+    const points=oil?[[0,0],[.135,0],[.135,.028],[.046,.06],[.038,.18],[.129,.214],[.153,.27],[0,.27]]:[[0,0],[.098,0],[.09,.028],[.07,.094],[.022,.12],[.018,.16],[0,.16]];
+    m.geometry=new THREE.LatheGeometry(points.map(([x,y])=>new THREE.Vector2(x,y)),32);
+    m.position.y=.85;
+    if(oil){
+      const flame=new THREE.Mesh(new THREE.SphereGeometry(.031,16,12),new THREE.MeshBasicMaterial({color:0xfff3a1}));
+      flame.scale.y=2.4;flame.position.y=.33;m.add(flame);
+    }
+  }
+  if(/未寄出|日记|戏本|账本/.test(n)){
+    const {width:w,height:h,depth:d}=m.geometry.parameters;
+    const cover=new THREE.Mesh(new THREE.BoxGeometry(w+.006,.008,d+.006),new THREE.MeshLambertMaterial({color:n.includes('信')?0xf0d6a6:0x293a48}));
+    cover.position.y=h/2;m.add(cover);
+    const stripe=new THREE.Mesh(new THREE.BoxGeometry(.018,.012,d+.009),new THREE.MeshLambertMaterial({color:n.includes('信')?0x822a1d:0xeecd96}));
+    stripe.position.set(-w*.32,h/2+.004,0);m.add(stripe);
+  }
+  if(n.includes('颜料瓶'))m.material.color.setHex([0xbd4231,0xf8bd3f,0x38987b][Math.round((m.position.x+12.3)/.15)]);
+}
+for(const x of [14.32,15.08]){
+  trim(x-.033,x+.033,0,.51,-3.56,-2.59);
+  trim(x-.033,x+.033,.51,1.41,-3.56,-3.53);
+}
+B(14.42,14.98,.501,.53,-3.46,-2.79,0xd4a169,false);
+B(14.63,14.77,.32,.49,-2.6,-2.57,0xd2a55a,false);
+const deskLight=new THREE.PointLight(0xffae57,0,2.1);
+deskLight.position.set(-13.68,1.42,.61);scene.add(deskLight);
+
 const panel = document.getElementById('camPanel');
 const statusLine = document.getElementById('shotName');
 const lamp = new THREE.PointLight(0xffb34c,0,11);
@@ -620,16 +693,18 @@ function chooseShot(view) {
   labels.forEach(label=>label.visible=false);
   panel.hidden = true;
   document.getElementById('hud').hidden = true;
-  fpCam.fov = view[3];
+  frameShot();
+  deskLight.intensity=view===views[2]?1.15:0;
+  paper.material.map=sheets[view===views[5]?1:0];
   fpCam.updateProjectionMatrix();
-  lamp.intensity = view === views[5] ? 2.8 : 0;
+  lamp.intensity = view === views[5] ? .65 : 0;
   document.querySelectorAll('#angles button').forEach((b,i)=>b.classList.toggle('active',views[i]===view));
   statusLine.textContent = view[0]+'　悬停查看道具　按 V 返回自由走动';
   updateCamera();
 }
 function releaseShot() {
   shot=null;
-  lamp.intensity=0;
+  lamp.intensity=0;deskLight.intensity=0;paper.material.map=sheets[0];
   fpCam.fov=70;
   panel.hidden=false;
   document.getElementById('hud').hidden=false;
