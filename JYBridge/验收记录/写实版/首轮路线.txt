@@ -1,0 +1,18 @@
+PIE gameplay test, walking the actual route.
+Shot entry
+Shot wall
+route 0 position <Struct 'Vector' {x: 0.000000, y: 96.347142, z: 98.149998}>
+Shot 0
+route 1 position <Struct 'Vector' {x: 1442.379224, y: -196.468942, z: 98.149998}>
+Shot 1
+route 2 position <Struct 'Vector' {x: -1238.676576, y: -62.510394, z: 98.149998}>
+Shot 2
+route 3 position <Struct 'Vector' {x: -138.190672, y: -951.192816, z: 98.149999}>
+Shot 3
+route 4 position <Struct 'Vector' {x: -1178.430068, y: -996.577740, z: 98.149999}>
+Shot 4
+route 5 position <Struct 'Vector' {x: -2.885083, y: 69.647843, z: 98.149999}>
+Shot 5
+Shot clip
+Shot pose
+PASS 20 replay 0 position <Struct 'Vector' {x: 0.000000, y: 1135.000000, z: 108.000000}>

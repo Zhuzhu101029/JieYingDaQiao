@@ -1,0 +1,23 @@
+《借影搭桥》写实场景材质来源
+Poly Haven    https://polyhaven.com/license
+
+Plaster 4k   https://polyhaven.com/a/rough_plaster_broken   Rob Tuytel
+    T_Plaster_D.jpg    4c53d9070ac2c71e91555aca6c4f0c48
+    T_Plaster_N.jpg    a3ef7fb7cce69dd7c773d2b2d407c2c4
+    T_Plaster_ARM.jpg    25dc89f73aebc401c5e16ed0056b671e
+Wall 2k   https://polyhaven.com/a/rough_plaster_broken   Rob Tuytel
+    T_Wall_D.jpg    d5e44b86d138a9fc1356b0057421230f
+    T_Wall_N.jpg    18ccd84f43f09f8a4aefe9695b4d0997
+    T_Wall_ARM.jpg    32a0a988553b946a5b9248dd1e482252
+Dark 2k   https://polyhaven.com/a/dark_wood   Dario Barresi、Dimitrios Savva、Rico Cilliers
+    T_Dark_D.jpg    f6e205a05ff7f1b45c675795b18ea0f5
+    T_Dark_N.jpg    155dfa696ca6418f228766ba6458e74a
+    T_Dark_ARM.jpg    8d344d81788595ac315d5cbad33d05de
+Wood 2k   https://polyhaven.com/a/weathered_brown_planks   Dimitrios Savva、Rico Cilliers
+    T_Wood_D.jpg    31317a56abbee4fbf7018d9f41180827
+    T_Wood_N.jpg    ab89463ca6861d3c27e865781416317f
+    T_Wood_ARM.jpg    81d1484978af6d86496418447ece786b
+Stone 2k   https://polyhaven.com/a/monastery_stone_floor   Amal Kumar
+    T_Stone_D.jpg    35420aa52b8257920b1d7566fb80ab4d
+    T_Stone_N.jpg    5e81ae4d865115a26c5f776f6c712e64
+    T_Stone_ARM.jpg    43ddeddf503356eb6ddcabd73cb3c35d

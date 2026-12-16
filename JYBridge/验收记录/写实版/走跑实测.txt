@@ -1,0 +1,10 @@
+Starting PIE
+player BP_FirstPersonCharacter_C_0 input True True
+walk peak=160.00 final=160.00 cap=160.00 y=962.96
+stop peak=92.66 final=0.00 cap=160.00 y=960.69
+tap peak=54.31 final=54.31 cap=160.00 y=958.41
+gap peak=0.00 final=0.00 cap=160.00 y=958.41
+run peak=270.00 final=270.00 cap=270.00 y=670.93
+turn peak=270.00 final=160.00 cap=160.00 y=588.64
+release peak=61.82 final=0.00 cap=160.00 y=586.92
+probe detached

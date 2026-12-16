@@ -7,7 +7,7 @@
 - **[UE 5.9 三维工程](./JYBridge/)** 是当前开发主线。六个剧情地点共用一座可行走的院落，第一人称探索，共 20 步。需在 Windows 的 Unreal Editor 中运行，未打包独立 EXE。
 - **[网页试玩包](./借影搭桥-试玩版.zip)** 可独立下载，解压后打开 index.html。此版为早期 2D 玩法，画面和进度系统与 UE 版有区别。
 - **[Blender 源文件](./制作/三维布景/)** 中，打开 [15 号写实院落](./制作/三维布景/15-借影搭桥-写实院落.blend) 查看总场景。03 号为独立窗口，06 号为可拆院落，13 号为四影动作。屋顶模型与结构图在 [R02 文件夹](./制作/三维布景/R02-整院封顶/)。
-- [实机截图与验收记录](./JYBridge/验收记录/写实版/) 包含材质来源、路线和走跑测试。剧情与分工文档保留设计过程，当前实现以工程为准。
+- [31 项交付核查](./JYBridge/验收记录/写实版/交付核查.md) 和[实机截图与验收记录](./JYBridge/验收记录/写实版/) 包含材质来源、路线和走跑测试。剧情与分工文档保留设计过程，当前实现以工程为准。
 
 ## 在 Windows 打开三维版
 
@@ -47,3 +47,7 @@
 ## 资源说明
 
 UE 自带的模板蓝图和其他 Epic 内容遵循 Epic 对应条款。角色及输入模板由启动脚本从本机引擎复制。扫描材质来自 Poly Haven，见[来源和文件校验](./JYBridge/验收记录/写实版/材质来源与校验.txt)。项目内的参考图、影片及其他第三方材料不因收录而另授 MIT 许可。
+
+## 材质重建
+
+15 号文件打开时默认显示布线。按 Z 选材质预览查看纹理。重建是可选步骤，请另开 Blender 实例，避免切换未保存的工程。在仓库根目录用 Blender 5.3 运行 `blender -b --python-exit-code 1 -P JYBridge/ArtWork/scan_blender.py`，脚本读取 14 号院落和 SourceArt/Scans 中的贴图与配方，输出到 JYBridge/Saved/RebuiltCourtyard.blend。安装 NumPy 后可用 `python JYBridge/ArtWork/materials.py` 生成基础纹理到 JYBridge/Saved/Grain。原件保留在 SourceArt/Grain。
