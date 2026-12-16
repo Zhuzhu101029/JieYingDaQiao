@@ -1,0 +1,12 @@
+*.blend[0-9]*
+__pycache__/
+*.py[cod]
+/JYBridge/Binaries/
+/JYBridge/DerivedDataCache/
+/JYBridge/Intermediate/
+/JYBridge/Saved/
+/JYBridge/.vs/
+/JYBridge/Content/Characters/
+/JYBridge/Content/Input/
+/JYBridge/Run.txt
+/JYBridge/Config/DefaultEditorPerProjectUserSettings.ini
